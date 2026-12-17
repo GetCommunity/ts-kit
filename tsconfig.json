@@ -19,12 +19,7 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ESNext",
-    "types": [
-      "@types/node",
-      "@testing-library/jest-dom/vitest",
-      "vitest/globals",
-      "vite/client"
-    ]
+    "types": ["@types/node", "@testing-library/jest-dom/vitest", "vitest/globals"]
   },
   "include": ["**/*.ts", "**/*.tsx", "**/*.d.ts"],
   "exclude": [

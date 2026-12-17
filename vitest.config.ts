@@ -1,5 +1,4 @@
 import { resolve } from "node:path"
-import solidPlugin from "vite-plugin-solid"
 import { defineConfig } from "vitest/config"
 
 export default defineConfig({
@@ -9,21 +8,7 @@ export default defineConfig({
       "~": resolve(import.meta.dirname, "src"),
     },
   },
-  plugins: [
-    solidPlugin({
-      hot: false,
-      exclude: /entry-server\.tsx$/,
-    }),
-    solidPlugin({
-      hot: false,
-      include: /entry-server\.tsx$/,
-      solid: {
-        generate: "ssr",
-        hydratable: true,
-      },
-      ssr: true,
-    }),
-  ],
+  plugins: [],
   test: {
     include: ["**/*.test.{ts,tsx}"],
     environment: "jsdom",

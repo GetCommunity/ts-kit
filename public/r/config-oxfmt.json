@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "config-oxfmt",
+  "title": "OXC oxfmt",
+  "description": "Shared OXC oxfmt config.",
+  "devDependencies": [
+    "oxfmt"
+  ],
+  "files": [
+    {
+      "path": "registry/config/oxc/oxfmtrc.jsonc",
+      "content": "{\n  \"$schema\": \"./node_modules/oxfmt/configuration_schema.json\",\n  // Formatting mirrors the former Biome config (biome.base.jsonc).\n  \"useTabs\": false,\n  \"tabWidth\": 2,\n  \"endOfLine\": \"lf\",\n  \"printWidth\": 88,\n  \"singleQuote\": false,\n  \"jsxSingleQuote\": false,\n  \"semi\": false,\n  \"trailingComma\": \"all\",\n  \"arrowParens\": \"always\",\n  \"bracketSpacing\": true,\n  // Biome never reordered package.json keys; keep that behavior.\n  \"sortPackageJson\": false,\n  // Replaces Biome's `assist.actions.source.organizeImports`. Biome sorts within\n  // blank-line-separated chunks and never inserts blank lines between groups.\n  \"sortImports\": {\n    \"partitionByNewline\": true,\n    \"newlinesBetween\": false,\n    \"internalPattern\": [\"~/\", \"@/\", \"#\"],\n    \"groups\": [\n      \"builtin\",\n      \"external\",\n      [\"internal\", \"subpath\"],\n      [\"parent\", \"sibling\", \"index\"],\n      \"style\",\n      \"unknown\",\n    ],\n  },\n  \"ignorePatterns\": [\n    // Generated/ambient type declarations are never hand-edited.\n    \"*.d.ts\",\n    // TanStack Router's generated route tree is codegen, not source.\n    \"**/routeTree.gen.ts\",\n    // Static SVG assets (logos, icons) aren't authored markup.\n    \"**/*.svg\",\n    // Build and test output should never be scanned, across any project shape.\n    \"**/.output\",\n    \"**/.vinxi\",\n    \"**/build\",\n    \"**/dist\",\n    \"**/coverage\",\n    \"**/test-results\",\n    \"**/playwright-report\",\n    \"**/blob-report\",\n    \"pnpm-lock.yaml\",\n  ],\n}\n",
+      "type": "registry:file",
+      "target": ".oxfmtrc.jsonc"
+    }
+  ],
+  "type": "registry:item"
+}

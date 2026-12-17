@@ -4,282 +4,81 @@
   "homepage": "https://tskit.getcommunity.com",
   "items": [
     {
-      "name": "config-biome-base",
-      "title": "Biome Config Base",
-      "description": "Shared Biome formatter + linter foundation: double quotes, trailing commas, 2-space/lf, recommended lint preset, organize-imports assist. Every other Biome fragment/preset builds on this.",
+      "name": "config-oxlint",
+      "title": "OXC oxlint",
+      "description": "Shared OXC oxlint config.",
       "devDependencies": [
-        "@biomejs/biome"
+        "oxlint"
       ],
       "files": [
         {
-          "path": "registry/config/biome/biome.base.jsonc",
+          "path": "registry/config/oxc/oxlintrc.json",
           "type": "registry:file",
-          "target": "biome.base.jsonc"
+          "target": ".oxlintrc.json"
         }
       ],
       "type": "registry:item"
     },
     {
-      "name": "config-biome-solid",
-      "title": "Biome Config Solid",
-      "description": "Solid.js domain rules (reactivity, destructured props, component detection) layered on top of config-biome-base.",
-      "files": [
-        {
-          "path": "registry/config/biome/biome.solid.jsonc",
-          "type": "registry:file",
-          "target": "biome.solid.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-tailwind",
-      "title": "Biome Config Tailwind",
-      "description": "Tailwind v4 CSS parsing/formatting/linting layered on top of config-biome-base.",
-      "files": [
-        {
-          "path": "registry/config/biome/biome.tailwind.jsonc",
-          "type": "registry:file",
-          "target": "biome.tailwind.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-app",
-      "title": "Biome Config App",
-      "description": "Ignore rules specific to deployed applications (e.g. Cloudflare Workers' .wrangler dev cache), layered on top of config-biome-base.",
-      "files": [
-        {
-          "path": "registry/config/biome/biome.app.jsonc",
-          "type": "registry:file",
-          "target": "biome.app.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-lib",
-      "title": "Biome Config Library",
-      "description": "Stricter rules for published packages/libraries (e.g. no console statements shipped to consumers), layered on top of config-biome-base.",
-      "files": [
-        {
-          "path": "registry/config/biome/biome.lib.jsonc",
-          "type": "registry:file",
-          "target": "biome.lib.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-preset-solid-tailwind-app",
-      "title": "Biome Preset: Solid + Tailwind App",
-      "description": "Root biome.jsonc for a Solid.js application styled with Tailwind (e.g. a TanStack Start app deployed to Cloudflare Workers).",
-      "registryDependencies": [
-        "getcommunity/ts-kit/config-biome-base",
-        "getcommunity/ts-kit/config-biome-solid",
-        "getcommunity/ts-kit/config-biome-tailwind",
-        "getcommunity/ts-kit/config-biome-app"
-      ],
-      "files": [
-        {
-          "path": "registry/config/biome/biome.preset.solid-tailwind-app.jsonc",
-          "type": "registry:file",
-          "target": "biome.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-preset-solid-tailwind-lib",
-      "title": "Biome Preset: Solid + Tailwind Library",
-      "description": "Root biome.jsonc for a Solid.js component/config library styled with Tailwind (e.g. ts-kit itself).",
-      "registryDependencies": [
-        "getcommunity/ts-kit/config-biome-base",
-        "getcommunity/ts-kit/config-biome-solid",
-        "getcommunity/ts-kit/config-biome-tailwind",
-        "getcommunity/ts-kit/config-biome-lib"
-      ],
-      "files": [
-        {
-          "path": "registry/config/biome/biome.preset.solid-tailwind-lib.jsonc",
-          "type": "registry:file",
-          "target": "biome.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-preset-tailwind-lib",
-      "title": "Biome Preset: Tailwind Library",
-      "description": "Root biome.jsonc for a library that ships Tailwind CSS but has no Solid.js runtime (e.g. client-styleguides).",
-      "registryDependencies": [
-        "getcommunity/ts-kit/config-biome-base",
-        "getcommunity/ts-kit/config-biome-tailwind",
-        "getcommunity/ts-kit/config-biome-lib"
-      ],
-      "files": [
-        {
-          "path": "registry/config/biome/biome.preset.tailwind-lib.jsonc",
-          "type": "registry:file",
-          "target": "biome.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-preset-solid-lib",
-      "title": "Biome Preset: Solid Library",
-      "description": "Root biome.jsonc for a Solid.js component library with no Tailwind CSS (e.g. strapi-blocks-solid-renderer).",
-      "registryDependencies": [
-        "getcommunity/ts-kit/config-biome-base",
-        "getcommunity/ts-kit/config-biome-solid",
-        "getcommunity/ts-kit/config-biome-lib"
-      ],
-      "files": [
-        {
-          "path": "registry/config/biome/biome.preset.solid-lib.jsonc",
-          "type": "registry:file",
-          "target": "biome.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-preset-lib",
-      "title": "Biome Preset: Plain Library",
-      "description": "Root biome.jsonc for a plain TypeScript/Node library published for other packages to import — no Solid.js, no Tailwind CSS.",
-      "registryDependencies": [
-        "getcommunity/ts-kit/config-biome-base",
-        "getcommunity/ts-kit/config-biome-lib"
-      ],
-      "files": [
-        {
-          "path": "registry/config/biome/biome.preset.lib.jsonc",
-          "type": "registry:file",
-          "target": "biome.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-biome-preset-base",
-      "title": "Biome Preset: Base Only",
-      "description": "Root biome.jsonc with no app/lib shape assumptions — for internal CLI tools/scripts that are neither a deployed app nor a published library (e.g. gcemail), so config-biome-lib's published-package rules (like restricting console usage) don't misfire on a tool whose whole job is console output.",
-      "registryDependencies": [
-        "getcommunity/ts-kit/config-biome-base"
-      ],
-      "files": [
-        {
-          "path": "registry/config/biome/biome.preset.base.jsonc",
-          "type": "registry:file",
-          "target": "biome.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-eslint-tanstack",
-      "title": "ESLint Config TanStack",
-      "description": "Residual ESLint layer for TanStack-specific rules Biome cannot express. Pair with a config-biome-* preset, which owns formatting and general-purpose/Solid linting.",
+      "name": "config-oxfmt",
+      "title": "OXC oxfmt",
+      "description": "Shared OXC oxfmt config.",
       "devDependencies": [
-        "eslint",
-        "@tanstack/eslint-config",
-        "eslint-plugin-solid",
-        "typescript-eslint"
+        "oxfmt"
       ],
       "files": [
         {
-          "path": "registry/config/eslint/tanstack.ts",
+          "path": "registry/config/oxc/oxfmtrc.jsonc",
           "type": "registry:file",
-          "target": "eslint.config.ts"
+          "target": ".oxfmtrc.jsonc"
         }
       ],
       "type": "registry:item"
     },
     {
-      "name": "config-eslint-valibot",
-      "title": "ESLint Config Valibot",
-      "description": "Residual ESLint layer for the @ospm/eslint-plugin-valibot rules Biome cannot express. Pair with a config-biome-* preset, which owns formatting and general-purpose linting.",
+      "name": "config-solid-ui-css",
+      "title": "Solid UI Tailwind Base CSS",
+      "description": "A base CSS file for tailwindcss and shadcn/solid-ui",
       "devDependencies": [
-        "eslint",
-        "@ospm/eslint-plugin-valibot",
-        "typescript-eslint"
+        "tw-animate-css"
       ],
       "files": [
         {
-          "path": "registry/config/eslint/valibot.ts",
+          "path": "registry/config/tailwind/base.css",
           "type": "registry:file",
-          "target": "eslint.config.ts"
+          "target": "src/base.css"
         }
       ],
       "type": "registry:item"
     },
     {
-      "name": "config-prettier",
-      "title": "Prettier Config",
-      "description": "A prettier config for typescript.",
-      "devDependencies": [
-        "prettier",
-        "prettier-plugin-organize-imports"
-      ],
+      "name": "config-solid-ui-components",
+      "title": "Solid UI Components JSON Config",
+      "description": "A JSON config file for shadcn/solid-ui components",
       "files": [
         {
-          "path": "registry/config/prettier/prettier-config.json",
+          "path": "registry/config/tailwind/components.json",
           "type": "registry:file",
-          "target": "prettier.config.js"
+          "target": "components.json"
         }
       ],
       "type": "registry:item"
     },
     {
-      "name": "config-prettier-lib",
-      "title": "Prettier Config for Packages/Libraries",
-      "description": "A prettier config for typescript packages/libraries.",
-      "devDependencies": [
-        "prettier",
-        "prettier-plugin-organize-imports"
+      "name": "config-tailwind",
+      "title": "Tailwind Config",
+      "description": "A tailwindcss config file",
+      "dependencies": [
+        "@getcommunity/client-styleguides",
+        "@kobalte/tailwindcss",
+        "@tailwindcss/typography",
+        "tailwindcss"
       ],
       "files": [
         {
-          "path": "registry/config/prettier/package.js",
+          "path": "registry/config/tailwind/tailwind.config.mjs",
           "type": "registry:file",
-          "target": "prettier.config.js"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-prettier-app",
-      "title": "Prettier Config for Apps",
-      "description": "A prettier config for typescript applications.",
-      "devDependencies": [
-        "prettier",
-        "prettier-plugin-organize-imports"
-      ],
-      "files": [
-        {
-          "path": "registry/config/prettier/app.js",
-          "type": "registry:file",
-          "target": "prettier.config.js"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-prettier-app-tailwind",
-      "title": "Prettier Config for Tailwind Apps",
-      "description": "A prettier config for typescript apps using tailwindcss.",
-      "devDependencies": [
-        "prettier",
-        "prettier-plugin-tailwindcss",
-        "prettier-plugin-organize-imports"
-      ],
-      "files": [
-        {
-          "path": "registry/config/prettier/app-tailwind.js",
-          "type": "registry:file",
-          "target": "prettier.config.js"
+          "target": "tailwind.config.mjs"
         }
       ],
       "type": "registry:item"
@@ -408,54 +207,6 @@
       "type": "registry:item"
     },
     {
-      "name": "config-solid-ui-css",
-      "title": "Solid UI Tailwind Base CSS",
-      "description": "A base CSS file for tailwindcss and shadcn/solid-ui",
-      "devDependencies": [
-        "tw-animate-css"
-      ],
-      "files": [
-        {
-          "path": "registry/config/tailwind/base.css",
-          "type": "registry:file",
-          "target": "src/base.css"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-solid-ui-components",
-      "title": "Solid UI Components JSON Config",
-      "description": "A JSON config file for shadcn/solid-ui components",
-      "files": [
-        {
-          "path": "registry/config/tailwind/components.json",
-          "type": "registry:file",
-          "target": "components.json"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-tailwind",
-      "title": "Tailwind Config",
-      "description": "A tailwindcss config file",
-      "dependencies": [
-        "@getcommunity/client-styleguides",
-        "@kobalte/tailwindcss",
-        "@tailwindcss/typography",
-        "tailwindcss"
-      ],
-      "files": [
-        {
-          "path": "registry/config/tailwind/tailwind.config.mjs",
-          "type": "registry:file",
-          "target": "tailwind.config.mjs"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
       "name": "config-vscode",
       "title": "VSCode Config Settings",
       "description": "A vscode config for TypeScript application development.",
@@ -493,82 +244,6 @@
           "path": "registry/config/vscode/extensions.json",
           "type": "registry:file",
           "target": ".vscode/extensions.json"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "hook-use-infinite-query",
-      "title": "Use Infinite Query",
-      "description": "A TanStack Query hook for fetching paginated Strapi data infinitely",
-      "dependencies": [
-        "@tanstack/solid-query",
-        "@getcommunity/gc-validators"
-      ],
-      "files": [
-        {
-          "path": "registry/hooks/use-infinite-query.ts",
-          "type": "registry:hook",
-          "target": "hooks/use-infinite-query.ts"
-        }
-      ],
-      "type": "registry:hook"
-    },
-    {
-      "name": "hook-use-mobile",
-      "title": "Use Mobile",
-      "description": "A hook for matching mobile viewport sizes",
-      "files": [
-        {
-          "path": "registry/hooks/use-mobile.ts",
-          "type": "registry:hook",
-          "target": "hooks/use-mobile.ts"
-        }
-      ],
-      "type": "registry:hook"
-    },
-    {
-      "name": "lib-utils-date",
-      "title": "Date Utilities",
-      "description": "Date and time utility scripts",
-      "dependencies": [
-        "@internationalized/date"
-      ],
-      "files": [
-        {
-          "path": "registry/lib/utils/date.ts",
-          "type": "registry:file",
-          "target": "lib/utils/date.ts"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "lib-utils-script-tag",
-      "title": "Script Tag Utilities",
-      "description": "Utilities for handling <script> tag injection",
-      "files": [
-        {
-          "path": "registry/lib/utils/script-tag.ts",
-          "type": "registry:file",
-          "target": "lib/utils/script-tag.ts"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "lib-utils-tailwind",
-      "title": "Tailwind Utilities",
-      "description": "Tailwind utility scripts (cn)",
-      "dependencies": [
-        "tailwind-merge",
-        "clsx"
-      ],
-      "files": [
-        {
-          "path": "registry/lib/utils/tailwind.ts",
-          "type": "registry:file",
-          "target": "lib/utils/tailwind.ts"
         }
       ],
       "type": "registry:item"

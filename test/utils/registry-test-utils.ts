@@ -57,14 +57,14 @@ export function listDirectoryFiles(registryProjectPath: string) {
         !filePath.includes(".test.") &&
         !filePath.split("/").some((segment) => segment.startsWith(".")),
     )
-    .sort()
+    .toSorted()
 }
 
 export function getRegisteredFilePaths(registry: Registry) {
   const filePaths = (registry.items ?? []).flatMap((item) =>
     item.files.map((file) => toPosixPath(file.path)),
   )
-  return [...new Set(filePaths)].sort()
+  return [...new Set(filePaths)].toSorted()
 }
 
 export function defineSourceRegistryTests(registryProjectPath: string) {
@@ -188,10 +188,10 @@ function getImportRequirements(
   }
 
   return {
-    dependencies: [...dependencies].sort(),
-    devDependencies: [...devDependencies].sort(),
-    registryDependencies: [...registryDependencies].sort(),
-    unresolvedInternalImports: [...unresolvedInternalImports].sort(),
+    dependencies: [...dependencies].toSorted(),
+    devDependencies: [...devDependencies].toSorted(),
+    registryDependencies: [...registryDependencies].toSorted(),
+    unresolvedInternalImports: [...unresolvedInternalImports].toSorted(),
   }
 }
 

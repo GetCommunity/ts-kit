@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "config-oxlint",
+      "type": "registry:item",
+      "title": "OXC oxlint",
+      "description": "Shared OXC oxlint config.",
+      "devDependencies": ["oxlint"],
+      "files": [
+        {
+          "path": "oxlintrc.json",
+          "type": "registry:file",
+          "target": ".oxlintrc.json"
+        }
+      ]
+    },
+    {
+      "name": "config-oxfmt",
+      "type": "registry:item",
+      "title": "OXC oxfmt",
+      "description": "Shared OXC oxfmt config.",
+      "devDependencies": ["oxfmt"],
+      "files": [
+        {
+          "path": "oxfmtrc.jsonc",
+          "type": "registry:file",
+          "target": ".oxfmtrc.jsonc"
+        }
+      ]
+    }
+  ]
+}
