@@ -1,10 +1,14 @@
+// import { fileURLToPath } from "node:url"
 import solidV2 from "eslint-plugin-solid/configs/v2"
 import { defineConfig } from "oxlint"
 
 export default defineConfig({
   plugins: ["typescript", "unicorn", "oxc", "import", "jsx-a11y"],
   // Absolute so oxlint.typography.config.ts can extend this config.
-  jsPlugins: ["eslint-plugin-solid"],
+  jsPlugins: [
+    "eslint-plugin-solid",
+    // fileURLToPath(new URL("./lint/gc-plugin.ts", import.meta.url)),
+  ],
   categories: {
     correctness: "error",
   },
@@ -57,5 +61,14 @@ export default defineConfig({
     ],
     // Checkbox labels nest their text two spans deep.
     "jsx-a11y/label-has-associated-control": ["error", { depth: 3 }],
+    // // Off until each area moves to the type system; `pnpm lint:typography` lists what's left.
+    // "gc/no-raw-typography": "error",
   },
+  // overrides: [
+  //   {
+  //     // Client styleguides use client brand type, and the typography components define the styles.
+  //     files: ["src/routes/**/styleguide/**", "src/components/typography/**"],
+  //     rules: { "gc/no-raw-typography": "off" },
+  //   },
+  // ],
 })
