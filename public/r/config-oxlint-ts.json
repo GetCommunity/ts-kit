@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "config-oxlint-ts",
+  "title": "OXC oxlint TS",
+  "description": "Shared OXC oxlint TS config.",
+  "devDependencies": [
+    "oxlint",
+    "eslint-plugin-solid"
+  ],
+  "files": [
+    {
+      "path": "registry/config/oxc/oxlint.config.ts",
+      "content": "// import { fileURLToPath } from \"node:url\"\nimport solidV2 from \"eslint-plugin-solid/configs/v2\"\nimport { defineConfig } from \"oxlint\"\n\nexport default defineConfig({\n  plugins: [\"typescript\", \"unicorn\", \"oxc\", \"import\", \"jsx-a11y\"],\n  // Absolute so oxlint.typography.config.ts can extend this config.\n  jsPlugins: [\n    \"eslint-plugin-solid\",\n    // fileURLToPath(new URL(\"./lint/gc-plugin.ts\", import.meta.url)),\n  ],\n  categories: {\n    correctness: \"error\",\n  },\n  ignorePatterns: [\n    \"**/*.gen.*\",\n    \"**/*.d.ts\",\n    \"dist\",\n    // Git worktrees carry their own copy of this config, which loads the plugins twice.\n    \".claude/**\",\n    // solid-ui components\n    \"**/src/lib/ui/**\",\n  ],\n  settings: {\n    ...solidV2.settings,\n    // Solid labels use `for`, not React's `htmlFor`.\n    \"jsx-a11y\": { attributes: { for: [\"htmlFor\", \"for\"] } },\n  },\n  rules: {\n    ...solidV2.rules,\n    // Unused variables stay a suggestion: removing one can drop a side effect.\n    // Passing options drops oxlint's built-in `^_` ignore patterns, so they're restated.\n    \"no-unused-vars\": [\n      \"error\",\n      {\n        fix: { imports: \"safe-fix\", variables: \"suggestion\" },\n        varsIgnorePattern: \"^_\",\n        argsIgnorePattern: \"^_\",\n        caughtErrorsIgnorePattern: \"^_\",\n        destructuredArrayIgnorePattern: \"^_\",\n      },\n    ],\n    \"typescript/no-explicit-any\": \"error\",\n    \"typescript/no-empty-object-type\": [\n      \"error\",\n      { allowInterfaces: \"with-single-extends\" },\n    ],\n    \"typescript/no-unsafe-function-type\": \"error\",\n    \"typescript/no-wrapper-object-types\": \"error\",\n    \"no-restricted-imports\": [\n      \"error\",\n      {\n        paths: [\n          {\n            name: \"~/lib/routing/search\",\n            message:\n              \"Removed: type search with defineFileRoute({ search }) and build links with `paths`.\",\n          },\n        ],\n      },\n    ],\n    // Checkbox labels nest their text two spans deep.\n    \"jsx-a11y/label-has-associated-control\": [\"error\", { depth: 3 }],\n    // // Off until each area moves to the type system; `pnpm lint:typography` lists what's left.\n    // \"gc/no-raw-typography\": \"error\",\n  },\n  // overrides: [\n  //   {\n  //     // Client styleguides use client brand type, and the typography components define the styles.\n  //     files: [\"src/routes/**/styleguide/**\", \"src/components/typography/**\"],\n  //     rules: { \"gc/no-raw-typography\": \"off\" },\n  //   },\n  // ],\n})\n",
+      "type": "registry:file",
+      "target": "oxlint.config.ts"
+    }
+  ],
+  "type": "registry:item"
+}

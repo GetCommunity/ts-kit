@@ -36,6 +36,39 @@
       "type": "registry:item"
     },
     {
+      "name": "config-oxlint-ts",
+      "title": "OXC oxlint TS",
+      "description": "Shared OXC oxlint TS config.",
+      "devDependencies": [
+        "oxlint",
+        "eslint-plugin-solid"
+      ],
+      "files": [
+        {
+          "path": "registry/config/oxc/oxlint.config.ts",
+          "type": "registry:file",
+          "target": "oxlint.config.ts"
+        }
+      ],
+      "type": "registry:item"
+    },
+    {
+      "name": "config-oxfmt-ts",
+      "title": "OXC oxfmt TS",
+      "description": "Shared OXC oxfmt TS config.",
+      "devDependencies": [
+        "oxfmt"
+      ],
+      "files": [
+        {
+          "path": "registry/config/oxc/oxfmt.config.ts",
+          "type": "registry:file",
+          "target": "oxfmt.config.ts"
+        }
+      ],
+      "type": "registry:item"
+    },
+    {
       "name": "config-ts-strapi",
       "title": "Typescript Config Strapi",
       "description": "A typescript config for Strapi applications.",

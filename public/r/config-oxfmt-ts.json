@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "config-oxfmt-ts",
+  "title": "OXC oxfmt TS",
+  "description": "Shared OXC oxfmt TS config.",
+  "devDependencies": [
+    "oxfmt"
+  ],
+  "files": [
+    {
+      "path": "registry/config/oxc/oxfmt.config.ts",
+      "content": "import { defineConfig } from \"oxfmt\"\n\nexport default defineConfig({\n  useTabs: false,\n  tabWidth: 2,\n  endOfLine: \"lf\",\n  printWidth: 88,\n  singleQuote: false,\n  jsxSingleQuote: false,\n  semi: false,\n  trailingComma: \"all\",\n  arrowParens: \"always\",\n  bracketSpacing: true,\n  bracketSameLine: false,\n  sortPackageJson: false,\n  // An existing blank line starts a new chunk that is sorted on its own.\n  sortImports: {\n    newlinesBetween: false,\n    partitionByNewline: true,\n    customGroups: [\n      { groupName: \"protocol\", elementNamePattern: [\"virtual:*\", \"virtual:**/*\"] },\n    ],\n    groups: [\n      \"protocol\",\n      \"builtin\",\n      \"external\",\n      [\"internal\", \"subpath\", \"style\"],\n      [\"parent\", \"sibling\", \"index\"],\n      \"unknown\",\n    ],\n  },\n  // Tracked files that are generated or not hand-authored; .gitignore is honored already.\n  ignorePatterns: [\n    \"**/*.d.ts\",\n    \"**/*.svg\",\n    \"**/.output/**\",\n    \"**/.vinxi/**\",\n    \"**/.wrangler/**\",\n    \"**/build/**\",\n    \"**/dist/**\",\n    \"**/coverage/**\",\n    \"**/test-results/**\",\n    \"**/playwright-report/**\",\n    \"**/blob-report/**\",\n    // Git worktrees carry their own copy of this config, which loads the plugins twice.\n    \".claude/**\",\n    // solid-ui components\n    \"**/src/lib/ui/**\",\n  ],\n})\n",
+      "type": "registry:file",
+      "target": "oxfmt.config.ts"
+    }
+  ],
+  "type": "registry:item"
+}
