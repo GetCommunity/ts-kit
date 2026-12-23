@@ -79,5 +79,7 @@
     "**/test-results",
     "**/playwright-report",
     "**/blob-report",
+    // Git worktrees carry their own copy of this config, which loads the plugins twice.
+    ".claude/**",
   ],
 }

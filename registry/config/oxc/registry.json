@@ -28,6 +28,34 @@
           "target": ".oxfmtrc.jsonc"
         }
       ]
+    },
+    {
+      "name": "config-oxlint-ts",
+      "type": "registry:item",
+      "title": "OXC oxlint TS",
+      "description": "Shared OXC oxlint TS config.",
+      "devDependencies": ["oxlint", "eslint-plugin-solid"],
+      "files": [
+        {
+          "path": "oxlint.config.ts",
+          "type": "registry:file",
+          "target": "oxlint.config.ts"
+        }
+      ]
+    },
+    {
+      "name": "config-oxfmt-ts",
+      "type": "registry:item",
+      "title": "OXC oxfmt TS",
+      "description": "Shared OXC oxfmt TS config.",
+      "devDependencies": ["oxfmt"],
+      "files": [
+        {
+          "path": "oxfmt.config.ts",
+          "type": "registry:file",
+          "target": "oxfmt.config.ts"
+        }
+      ]
     }
   ]
 }
