@@ -9,9 +9,9 @@
       "devDependencies": ["oxlint"],
       "files": [
         {
-          "path": "oxlintrc.json",
+          "path": "oxlintrc.jsonc",
           "type": "registry:file",
-          "target": ".oxlintrc.json"
+          "target": ".oxlintrc.jsonc"
         }
       ]
     },

@@ -5,11 +5,11 @@
   "categories": {
     // Biome's "recommended" preset: correctness + suspicious rules as errors.
     "correctness": "error",
-    "suspicious": "error"
+    "suspicious": "error",
   },
   "env": {
     "builtin": true,
-    "es2024": true
+    "es2024": true,
   },
   "rules": {
     // Biome `correctness/noUnusedImports` (error, safe fix) — oxlint reports unused
@@ -22,8 +22,8 @@
         "varsIgnorePattern": "^_",
         "argsIgnorePattern": "^_",
         "caughtErrorsIgnorePattern": "^_",
-        "destructuredArrayIgnorePattern": "^_"
-      }
+        "destructuredArrayIgnorePattern": "^_",
+      },
     ],
     // Biome `suspicious/noExplicitAny` (recommended).
     "typescript/no-explicit-any": "error",
@@ -40,30 +40,30 @@
         "paths": [
           { "name": "zod", "message": "Use valibot for schemas." },
           { "name": "zod/v4", "message": "Use valibot for schemas." },
-          { "name": "zod/mini", "message": "Use valibot for schemas." }
-        ]
-      }
+          { "name": "zod/mini", "message": "Use valibot for schemas." },
+        ],
+      },
     ],
     // Not part of Biome's recommended preset.
     "no-shadow": "off",
-    "no-underscore-dangle": "off"
+    "no-underscore-dangle": "off",
   },
   "overrides": [
     {
       // Build and measurement CLIs report to the terminal; they are never published.
       "files": ["scripts/**/*.mjs"],
       "rules": {
-        "no-console": "off"
-      }
+        "no-console": "off",
+      },
     },
     {
       // A generic Valibot AST walker operating on schema.type/schema.entries with
       // no formal internal-AST type — deliberately loosely typed.
       "files": ["src/generators/**"],
       "rules": {
-        "typescript/no-explicit-any": "off"
-      }
-    }
+        "typescript/no-explicit-any": "off",
+      },
+    },
   ],
   "ignorePatterns": [
     // Generated/ambient type declarations are never hand-edited.
@@ -78,6 +78,6 @@
     "**/coverage",
     "**/test-results",
     "**/playwright-report",
-    "**/blob-report"
-  ]
+    "**/blob-report",
+  ],
 }

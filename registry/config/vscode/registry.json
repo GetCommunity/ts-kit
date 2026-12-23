@@ -6,7 +6,6 @@
       "type": "registry:item",
       "title": "VSCode Config Settings",
       "description": "A vscode config for TypeScript application development.",
-      "devDependencies": ["@biomejs/biome"],
       "files": [
         {
           "path": "settings.json",
@@ -25,7 +24,6 @@
       "type": "registry:item",
       "title": "VSCode Config Settings for TanStack",
       "description": "A vscode config for TanStack application development.",
-      "devDependencies": ["@biomejs/biome"],
       "files": [
         {
           "path": "settings-tanstack.json",

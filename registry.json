@@ -4,7 +4,6 @@
   "homepage": "https://tskit.getcommunity.com",
   "include": [
     "registry/config/oxc/registry.json",
-    "registry/config/tailwind/registry.json",
     "registry/config/tsconfig/registry.json",
     "registry/config/vscode/registry.json",
     "registry/scripts/registry.json"

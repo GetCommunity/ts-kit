@@ -1,3 +1,3 @@
 {
-  "recommendations": ["biomejs.biome"]
+  "recommendations": ["oxc.oxlint", "oxc.oxfmt", "oxc.oxc-vscode"]
 }

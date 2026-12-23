@@ -5,15 +5,15 @@ repos:
       - id: gitleaks
   - repo: local
     hooks:
-      - id: format-code
-        name: format-code
-        entry: ./scripts/format.sh
-        language: script
+      - id: format
+        name: Format Code
+        entry: sh -c 'pnpm format'
+        language: system
         pass_filenames: false
   - repo: local
     hooks:
-      - id: lint-code
-        name: lint-code
-        entry: ./scripts/lint.sh
-        language: script
+      - id: lint
+        name: Lint Code
+        entry: sh -c 'pnpm lint'
+        language: system
         pass_filenames: false

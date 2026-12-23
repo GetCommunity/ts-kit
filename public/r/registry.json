@@ -12,9 +12,9 @@
       ],
       "files": [
         {
-          "path": "registry/config/oxc/oxlintrc.json",
+          "path": "registry/config/oxc/oxlintrc.jsonc",
           "type": "registry:file",
-          "target": ".oxlintrc.json"
+          "target": ".oxlintrc.jsonc"
         }
       ],
       "type": "registry:item"
@@ -31,54 +31,6 @@
           "path": "registry/config/oxc/oxfmtrc.jsonc",
           "type": "registry:file",
           "target": ".oxfmtrc.jsonc"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-solid-ui-css",
-      "title": "Solid UI Tailwind Base CSS",
-      "description": "A base CSS file for tailwindcss and shadcn/solid-ui",
-      "devDependencies": [
-        "tw-animate-css"
-      ],
-      "files": [
-        {
-          "path": "registry/config/tailwind/base.css",
-          "type": "registry:file",
-          "target": "src/base.css"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-solid-ui-components",
-      "title": "Solid UI Components JSON Config",
-      "description": "A JSON config file for shadcn/solid-ui components",
-      "files": [
-        {
-          "path": "registry/config/tailwind/components.json",
-          "type": "registry:file",
-          "target": "components.json"
-        }
-      ],
-      "type": "registry:item"
-    },
-    {
-      "name": "config-tailwind",
-      "title": "Tailwind Config",
-      "description": "A tailwindcss config file",
-      "dependencies": [
-        "@getcommunity/client-styleguides",
-        "@kobalte/tailwindcss",
-        "@tailwindcss/typography",
-        "tailwindcss"
-      ],
-      "files": [
-        {
-          "path": "registry/config/tailwind/tailwind.config.mjs",
-          "type": "registry:file",
-          "target": "tailwind.config.mjs"
         }
       ],
       "type": "registry:item"
@@ -210,9 +162,6 @@
       "name": "config-vscode",
       "title": "VSCode Config Settings",
       "description": "A vscode config for TypeScript application development.",
-      "devDependencies": [
-        "@biomejs/biome"
-      ],
       "files": [
         {
           "path": "registry/config/vscode/settings.json",
@@ -231,9 +180,6 @@
       "name": "config-vscode-tanstack",
       "title": "VSCode Config Settings for TanStack",
       "description": "A vscode config for TanStack application development.",
-      "devDependencies": [
-        "@biomejs/biome"
-      ],
       "files": [
         {
           "path": "registry/config/vscode/settings-tanstack.json",
@@ -257,21 +203,6 @@
           "path": "registry/scripts/pre-commit-config.yaml",
           "type": "registry:file",
           "target": ".pre-commit-config.yaml"
-        },
-        {
-          "path": "registry/scripts/format.sh",
-          "type": "registry:file",
-          "target": "scripts/format.sh"
-        },
-        {
-          "path": "registry/scripts/lint.sh",
-          "type": "registry:file",
-          "target": "scripts/lint.sh"
-        },
-        {
-          "path": "registry/scripts/test.sh",
-          "type": "registry:file",
-          "target": "scripts/test.sh"
         }
       ],
       "type": "registry:item"
